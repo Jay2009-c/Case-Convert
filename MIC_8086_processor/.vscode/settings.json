@@ -1,0 +1,4 @@
+{
+    "masmtasm.ASM.emulator": "dosbox",
+    "r.lsp.promptToInstall": false
+}
