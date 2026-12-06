@@ -1,0 +1,64 @@
+
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "8086: Assemble",
+            "type": "process",
+            "command": "/usr/bin/watcom/binl64/wasm",
+            "args": [
+                "-0",
+                "-zcm=masm",
+                "-fo=${fileBasenameNoExtension}.OBJ",
+                "${file}"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "8086: Link",
+            "type": "process",
+            "command": "/usr/bin/watcom/binl64/wlink",
+            "args": [
+                "format",
+                "dos",
+                "name",
+                "${fileBasenameNoExtension}.EXE",
+                "file",
+                "${fileBasenameNoExtension}.OBJ"
+             ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "dependsOn": "8086: Assemble",
+            "dependsOrder": "sequence",
+            "problemMatcher": []
+        },
+        {
+            "label": "8086: Build and Run",
+            "type": "process",
+            "command": "/usr/bin/dosbox",
+            "args": [
+                "-c",
+                "mount c \"${fileDirname}\"",
+                "-c",
+                "c:",
+                "-c",
+                "${fileBasenameNoExtension}.EXE"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "dependsOn": "8086: Link",
+            "dependsOrder": "sequence",
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}
+
