@@ -22,7 +22,7 @@ You do not need the original DOS versions of `TASM.EXE`, `TLINK.EXE`, or Microso
 
 ### 2.1 Open Watcom
 
-Download the **Open Watcom v2 Linux x64 binary release** "https://github.com/open-watcom/open-watcom-v2/releases/tag/Current-build" from the official project releases and run its installer. For installation run these commands :
+Download the **Open Watcom v2 Linux x64 binary release** "https://github.com/open-watcom/open-watcom-v2/releases/tag/Current-build" from the official project releases and run its installer. For installation, run these commands :
 ```bash
 chmod +x ./open-watcom-2_0-c-linux-x64
 sudo ./open-watcom-2_0-c-linux-x64
