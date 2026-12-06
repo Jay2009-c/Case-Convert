@@ -29,3 +29,5 @@ Case Covert is a simple algorithm written in Assembly Language for converting ch
 Thus change the name in terminal command likewise
 
 _Refer to the README-8086 for installing those toolchains and setting up them with VSCode_
+
+Also, if you're building and running the source code using VSCode automation, save your source code name in capitalised letters, e.g., `CASECONVERT.ASM`
