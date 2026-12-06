@@ -132,12 +132,9 @@ A successful assembly reports zero errors and produces `CASECONV.OBJ`.
 ### 5.2 Link as a DOS executable
 
 ```bash
-wlink format dos name CASECONV.EXE file CASECONV.OBJ
+wlink system dos name CASECONV.EXE file CASECONV.OBJ
 ```
-
-**Important:** explicitly use `format dos`. In this setup, the earlier command using `system dos` produced an executable that DOSBox identified as an OS/2 executable. The explicit `format dos` command produced a DOS MZ executable.
-
-Also, do not add `option start=main` for this example. That caused `E2028: main is an undefined reference` because `main` was not exported as a public linker symbol. The source already ends with `END main`.
+Do not add `option start=main` for this example. That caused `E2028: main is an undefined reference` because `main` was not exported as a public linker symbol. The source already ends with `END main`.
 
 ### 5.3 Verify the executable format
 
