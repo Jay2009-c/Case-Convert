@@ -18,7 +18,9 @@ Case Covert is a simple algorithm written in Assembly Language for converting ch
     
 - Now run the executable using dosbox:
   ```bash
-  dosbox -c "mount c $PWD" \ -c "c:" \ -c "CASECONV.EXE"
+  dosbox -c "mount c $PWD" \
+       -c "c:" \
+       -c "CASECONV.EXE"
   ```
   - Now a dosbox window will popup displaying the output
 
