@@ -12,7 +12,7 @@ Case Covert is a simple algorithm written in Assembly Language for converting ch
 
 - Link the .obj file to generate the executable:
   ```bash
-  wlink system dos name CASECONV.EXE file CASECONV.OBJ
+  wlink format dos name CASECONV.EXE file CASECONV.OBJ
   ```
   - CASECONV.EXE will be generated
     
