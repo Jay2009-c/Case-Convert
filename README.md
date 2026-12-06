@@ -1,5 +1,5 @@
-# Case Convert
-Case Covert is a simple algorithm written in Assembly Language for converting characters in a string to UpperCase from LowerCase or vice-versa
+# Case-Convert
+Case-Covert is a simple algorithm written in Assembly Language for converting characters in a string to UpperCase from LowerCase or vice-versa
 
 <ins>For running the `Case_Convert.asm` open the folder `MIC_8086_processor` in VScode and use command CTRL+SHIFT+B to run the task of assemble -> link -> execute in `dosbox` using open-watcom</ins>.
 
