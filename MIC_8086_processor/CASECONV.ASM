@@ -1,20 +1,19 @@
-; Micro Project: Convert a string to upper case and to lower case
+; Micro Project: Convert a user-input string to upper case and lower case
 ; Processor : 8086   | Assembler: MASM / TASM (DOS, INT 21h)
-;
-; Logic:
-;   ASCII 'a'-'z' = 61h-7Ah, ASCII 'A'-'Z' = 41h-5Ah
-;   Difference between them is 20h
-;   Lower -> Upper : subtract 20h (only if char is 'a'..'z')
-;   Upper -> Lower : add 20h      (only if char is 'A'..'Z')
-;   Other characters (digits, spaces, symbols) are left unchanged.
 
 .model small
 .stack 100h
 
 .data
-    orig   db 'Hello World 123$'       ; given string ('$' marks the end)
-    upstr  db 20 dup('$')              ; result: upper case
-    lowstr db 20 dup('$')              ; result: lower case
+    prompt db 'Enter a string (max 48 chars): $'
+    
+    ; Input buffer structure for INT 21h / AH=0Ah
+    maxLen db 50                       ; Byte 0: Max buffer size
+    actLen db ?                        ; Byte 1: Actual chars read (filled by DOS)
+    orig   db 50 dup('$')              ; Byte 2+: Actual string characters
+
+    upstr  db 50 dup('$')              ; Result: upper case
+    lowstr db 50 dup('$')              ; Result: lower case
 
     m1     db 'Original   : $'
     m2     db 'Upper case : $'
@@ -26,7 +25,26 @@ main proc
     mov ax, @data
     mov ds, ax
 
-    ; ---------- Convert to UPPER case ----------
+    ; ---------- 1. Ask for and Read User Input ----------
+    lea dx, prompt
+    mov ah, 09h
+    int 21h
+
+    lea dx, maxLen                     ; DX must point to the start of the buffer (maxLen)
+    mov ah, 0Ah                        ; DOS Buffered Input function
+    int 21h
+
+    ; Replace the Enter key (0Dh) at the end of input with '$'
+    mov bl, actLen                     ; Get count of characters typed
+    mov bh, 0
+    mov orig[bx], '$'                  ; Terminate string with '$' for AH=09h printing
+
+    ; Print a newline after user presses Enter
+    lea dx, nl
+    mov ah, 09h
+    int 21h
+
+    ; ---------- 2. Convert to UPPER case ----------
     lea si, orig
     lea di, upstr
 up_loop:
@@ -46,7 +64,7 @@ up_store:
 up_done:
     mov byte ptr [di], '$'
 
-    ; ---------- Convert to LOWER case ----------
+    ; ---------- 3. Convert to LOWER case ----------
     lea si, orig
     lea di, lowstr
 lo_loop:
@@ -66,7 +84,7 @@ lo_store:
 lo_done:
     mov byte ptr [di], '$'
 
-    ; ---------- Display results ----------
+    ; ---------- 4. Display results ----------
     lea dx, m1
     mov ah, 09h
     int 21h
@@ -97,7 +115,7 @@ lo_done:
     mov ah, 09h
     int 21h
 
-    ; ---------- Exit to DOS ----------
+    ; ---------- 5. Exit to DOS ----------
     mov ah, 4Ch
     int 21h
 main endp
