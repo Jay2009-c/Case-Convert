@@ -22,7 +22,13 @@ You do not need the original DOS versions of `TASM.EXE`, `TLINK.EXE`, or Microso
 
 ### 2.1 Open Watcom
 
-Download the **Open Watcom v2 Linux x64 binary release** "https://release-assets.githubusercontent.com/github-production-release-asset/5390641/587241c1-0587-459e-a8bf-0384443b4c49?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-06T12%3A21%3A36Z&rscd=attachment%3B+filename%3Dopen-watcom-2_0-c-linux-x64&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-06T11%3A20%3A50Z&ske=2026-12-06T12%3A21%3A36Z&sks=b&skv=2018-11-09&sig=h6US0Li%2B4H8VF2nOwTdvSWTEIWOmMECK7kX34IY4MK4%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjU2MDIyMSwibmJmIjoxNzk2NTU2NjIxLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.8NVj5m77ga5LYEiOe0dUid2PhYTAmbEAgAPX5Tgw9uY&response-content-disposition=attachment%3B%20filename%3Dopen-watcom-2_0-c-linux-x64&response-content-type=application%2Foctet-stream" from the official project releases and run its installer. In the setup used for this guide, it was installed under:
+Download the **Open Watcom v2 Linux x64 binary release** "https://release-assets.githubusercontent.com/github-production-release-asset/5390641/587241c1-0587-459e-a8bf-0384443b4c49?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-06T12%3A21%3A36Z&rscd=attachment%3B+filename%3Dopen-watcom-2_0-c-linux-x64&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-06T11%3A20%3A50Z&ske=2026-12-06T12%3A21%3A36Z&sks=b&skv=2018-11-09&sig=h6US0Li%2B4H8VF2nOwTdvSWTEIWOmMECK7kX34IY4MK4%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjU2MDIyMSwibmJmIjoxNzk2NTU2NjIxLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.8NVj5m77ga5LYEiOe0dUid2PhYTAmbEAgAPX5Tgw9uY&response-content-disposition=attachment%3B%20filename%3Dopen-watcom-2_0-c-linux-x64&response-content-type=application%2Foctet-stream" from the official project releases and run its installer. For installation run these commands :
+```bash
+chmod +x ./open-watcom-2_0-c-linux-x64
+sudo ./open-watcom-2_0-c-linux-x64
+```
+
+In the setup used for this guide, it was installed under:
 
 ```text
 /usr/bin/watcom
